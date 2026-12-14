@@ -1,1 +1,438 @@
 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Wedding Countdown ❤️</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+            color: white;
+            overflow-x: hidden;
+
+            /* Wedding Background */
+            background:
+                linear-gradient(
+                    rgba(30, 10, 35, 0.45),
+                    rgba(30, 10, 35, 0.65)
+                ),
+                url("https://github.com/harshana-wijerathne/Media-Player-Fx/blob/main/SAK07606%20-%20Copy.jpg")
+                center / cover no-repeat fixed;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            padding: 40px 25px;
+
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Animated Heart */
+
+        .heart {
+            font-size: 50px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+        }
+
+        /* Main Heading */
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(45px, 8vw, 80px);
+
+            margin: 10px 0;
+
+            color: #ffd6e7;
+
+            text-shadow: 2px 3px 10px #000;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            letter-spacing: 4px;
+            margin-bottom: 35px;
+        }
+
+        /* Countdown Grid */
+
+        .countdown {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+
+            margin: 30px 0;
+        }
+
+        /* Countdown Cards */
+
+        .time-box {
+            padding: 25px 5px;
+
+            border-radius: 18px;
+
+            background: linear-gradient(
+                135deg,
+                rgba(255, 105, 180, 0.85),
+                rgba(139, 92, 246, 0.85)
+            );
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+
+            transition: transform 0.3s ease;
+        }
+
+        .time-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .time-box span {
+            display: block;
+
+            font-size: clamp(25px, 5vw, 45px);
+            font-weight: 700;
+
+            color: white;
+        }
+
+        .time-box small {
+            font-size: 11px;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Wedding Date */
+
+        .date {
+            font-size: 20px;
+            color: #ffe1a8;
+
+            font-weight: 600;
+            margin-top: 25px;
+        }
+
+        /* Message */
+
+        .message {
+            margin-top: 25px;
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        /* Footer */
+
+        .footer {
+            margin-top: 30px;
+
+            font-family: 'Great Vibes', cursive;
+            font-size: 35px;
+
+            color: #ffd6e7;
+        }
+
+        /* Mobile Responsive */
+
+        @media(max-width: 600px) {
+
+            .countdown {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            /* Keep seconds centered */
+            .time-box:last-child {
+                grid-column: span 2;
+                width: 50%;
+                justify-self: center;
+            }
+
+            .container {
+                padding: 30px 15px;
+            }
+
+            .subtitle {
+                font-size: 11px;
+                letter-spacing: 2px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="heart">❤️</div>
+
+        <h1>Our Wedding Day</h1>
+
+        <p class="subtitle">
+            THE COUNTDOWN TO FOREVER
+        </p>
+
+        <!-- Countdown -->
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="months">00</span>
+                <small>MONTHS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>DAYS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDS</small>
+            </div>
+
+        </div>
+
+        <div class="date">
+            September 05, 2027 | 8:00 AM
+        </div>
+
+        <div class="message">
+
+            Two hearts ❤️ One love ❤️ One beautiful journey.
+
+            <br>
+
+            Counting every moment until forever begins!
+
+        </div>
+
+        <div class="footer">
+            Forever Starts With You 💍
+        </div>
+
+    </div>
+
+
+    <script>
+
+        // Wedding Date
+        // September 05, 2027 - 8:00 AM Sri Lanka Time
+
+        const target = new Date(
+            "2027-09-05T08:00:00+05:30"
+        );
+
+        // Convert timestamp to Sri Lankan calendar time
+
+        function sriLankaDate(timestamp) {
+
+            return new Date(
+                timestamp + (5.5 * 60 * 60 * 1000)
+            );
+
+        }
+
+
+        // Countdown Function
+
+        function updateCountdown() {
+
+            const now = Date.now();
+
+            const remaining =
+                target.getTime() - now;
+
+
+            // Wedding Day Reached
+
+            if (remaining <= 0) {
+
+                document.querySelector(".container").innerHTML = `
+
+                    <div class="heart">❤️</div>
+
+                    <h1>Today Is Our Special Day!</h1>
+
+                    <p class="message">
+                        The wait is over!
+                        Let our forever begin. 💍
+                    </p>
+
+                `;
+
+                return;
+
+            }
+
+
+            const current = sriLankaDate(now);
+
+            const end = sriLankaDate(
+                target.getTime()
+            );
+
+
+            // Calculate complete calendar months
+
+            let months =
+
+                (end.getUTCFullYear() -
+                 current.getUTCFullYear()) * 12 +
+
+                (end.getUTCMonth() -
+                 current.getUTCMonth());
+
+
+            let monthAnchor = new Date(Date.UTC(
+
+                current.getUTCFullYear(),
+
+                current.getUTCMonth() + months,
+
+                current.getUTCDate(),
+
+                current.getUTCHours(),
+
+                current.getUTCMinutes(),
+
+                current.getUTCSeconds()
+
+            ));
+
+
+            if (monthAnchor > end) {
+
+                months--;
+
+                monthAnchor = new Date(Date.UTC(
+
+                    current.getUTCFullYear(),
+
+                    current.getUTCMonth() + months,
+
+                    current.getUTCDate(),
+
+                    current.getUTCHours(),
+
+                    current.getUTCMinutes(),
+
+                    current.getUTCSeconds()
+
+                ));
+
+            }
+
+
+            // Calculate remaining time
+
+            let diff =
+                end.getTime() - monthAnchor.getTime();
+
+
+            const days = Math.floor(
+                diff / (1000 * 60 * 60 * 24)
+            );
+
+            diff %= (1000 * 60 * 60 * 24);
+
+
+            const hours = Math.floor(
+                diff / (1000 * 60 * 60)
+            );
+
+            diff %= (1000 * 60 * 60);
+
+
+            const minutes = Math.floor(
+                diff / (1000 * 60)
+            );
+
+            diff %= (1000 * 60);
+
+
+            const seconds = Math.floor(
+                diff / 1000
+            );
+
+
+            // Update HTML
+
+            document.getElementById("months").textContent = months;
+
+            document.getElementById("days").textContent = days;
+
+            document.getElementById("hours").textContent = hours;
+
+            document.getElementById("minutes").textContent = minutes;
+
+            document.getElementById("seconds").textContent = seconds;
+
+        }
+
+
+        // Start Countdown
+
+        updateCountdown();
+
+        // Update every second
+
+        setInterval(updateCountdown, 1000);
+
+    </script>
+
+</body>
+
+</html>
+
