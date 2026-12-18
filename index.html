@@ -208,12 +208,56 @@
             z-index: 10;
         }
 
+        /* Music Button */
+
+#musicBtn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+
+    width: 45px;
+    height: 45px;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #ff69b4,
+        #8b5cf6
+    );
+
+    color: white;
+    font-size: 18px;
+
+    cursor: pointer;
+    z-index: 1000;
+
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+
+    transition: 0.3s;
+}
+
+#musicBtn:hover {
+    transform: scale(1.15);
+}
+
     </style>
 
 </head>
 
 <body>
     <canvas id="snow"></canvas>
+
+    <!-- Background Music -->
+<audio id="weddingMusic" loop>
+    <source src="wedding-music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Music Button -->
+<button id="musicBtn" onclick="toggleMusic()" title="Play/Pause Music">
+    ▶
+</button>
 
     <div class="container">
 
@@ -530,6 +574,40 @@ function drawSnow() {
 }
 
 drawSnow();
+
+// Background Music Controls
+
+const music = document.getElementById("weddingMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        music.play().then(() => {
+            musicBtn.innerHTML = "⏸";
+        }).catch(error => {
+            console.log("Music playback failed:", error);
+        });
+
+    } else {
+
+        music.pause();
+        musicBtn.innerHTML = "▶";
+
+    }
+
+}
+
+// Update button if music ends or playback changes
+
+music.addEventListener("play", () => {
+    musicBtn.innerHTML = "⏸";
+});
+
+music.addEventListener("pause", () => {
+    musicBtn.innerHTML = "▶";
+});
 
     </script>
 
